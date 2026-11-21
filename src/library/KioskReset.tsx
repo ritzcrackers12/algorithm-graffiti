@@ -40,13 +40,13 @@ export default function KioskReset({ style }: { style?: CSSProperties }) {
     idle: 'Skip current user',
     confirm: 'Tap again to confirm',
     working: 'Skipping…',
-    done: 'Next in line is up ✓',
+    done: 'Done — wait 30 seconds',
     error: 'Didn’t work — try again',
   }[phase]
 
   return (
     <div className="kiosk-reset" style={style}>
-      <div className="kiosk-reset-note">If your phone says <b>“waiting in queue”</b>, tap this button to move the current user to the back of the line.</div>
+      <div className="kiosk-reset-note">If your phone says <b>“waiting in queue”</b>, tap this button to move the current user to the back of the line. <b>Wait 30 seconds after you click.</b></div>
       <button type="button" className={`kiosk-reset-btn ${phase}`} onPointerDown={(e) => e.stopPropagation()} onClick={() => void tap()}>
         {label}
       </button>
