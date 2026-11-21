@@ -187,7 +187,9 @@ export function createLocalBackend(): Backend {
     async kioskReset() {
       const db = read()
       const now = Date.now()
-      db.queue = db.queue.filter((q) => q.id !== db.activeSession && q.lastSeen >= now - CONFIG.GONE_SECONDS * 1000)
+      if (!db.activeSession) { write(db, advance(db)); return snapshot(db, null) }
+      // Move the current visitor to the back of the line instead of removing them.
+      db.queue = db.queue.map((q) => (q.id === db.activeSession ? { ...q, joinedAt: now } : q))
       db.activeSession = db.turnStartedAt = db.lastActivityAt = null
       db.profile = emptyProfile()
       db.display = { ...HOME }

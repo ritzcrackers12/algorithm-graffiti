@@ -90,7 +90,7 @@ export function Tour({ slides, start = 0, onDone }: { slides: Slide[]; start?: n
   const go = (n: number) => { haptic('press'); setI(n) }
   // Read each step aloud as it appears; stop when the tour closes.
   useEffect(() => {
-    if (s) say(`${s.title}. ${s.body}`)
+    if (s) say(s.body)
   }, [i]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => hush(), [])
   const done = () => { hush(); onDone() }

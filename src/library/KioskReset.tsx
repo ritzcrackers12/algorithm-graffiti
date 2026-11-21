@@ -3,9 +3,9 @@ import { getBackend } from '../lib/backend.ts'
 import { refreshSoon } from '../lib/live.ts'
 
 // The one thing on the iPad you're allowed to touch: if a phone is stuck on
-// "waiting in queue" (usually because someone walked away mid-turn), this drops
-// whoever holds the station and lets the next waiting phone in. Two taps, so a
-// stray touch can't kick someone out mid-turn.
+// "waiting in queue" (usually because someone walked away mid-turn), this moves
+// whoever holds the station to the back of the line and lets the next waiting
+// phone in. Two taps, so a stray touch can't bump someone mid-turn.
 type Phase = 'idle' | 'confirm' | 'working' | 'done' | 'error'
 
 export default function KioskReset({ style }: { style?: CSSProperties }) {
@@ -37,16 +37,16 @@ export default function KioskReset({ style }: { style?: CSSProperties }) {
   }
 
   const label = {
-    idle: 'Reset the queue',
+    idle: 'Skip current user',
     confirm: 'Tap again to confirm',
-    working: 'Resetting…',
-    done: 'Queue reset ✓',
+    working: 'Skipping…',
+    done: 'Next in line is up ✓',
     error: 'Didn’t work — try again',
   }[phase]
 
   return (
     <div className="kiosk-reset" style={style}>
-      <div className="kiosk-reset-note">If your phone says <b>“waiting in queue”</b>, tap this button to reset the queue.</div>
+      <div className="kiosk-reset-note">If your phone says <b>“waiting in queue”</b>, tap this button to move the current user to the back of the line.</div>
       <button type="button" className={`kiosk-reset-btn ${phase}`} onPointerDown={(e) => e.stopPropagation()} onClick={() => void tap()}>
         {label}
       </button>
