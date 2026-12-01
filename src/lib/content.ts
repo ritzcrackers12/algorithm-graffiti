@@ -10,7 +10,9 @@ export function reelUrls(id: string): string[] {
   const local = reelFile(id)
   const sb = import.meta.env.VITE_SUPABASE_URL as string | undefined
   const remote = sb ? `${String(sb).replace(/\/$/, '')}/storage/v1/object/public/reels/${id}.mp4` : ''
-  if (import.meta.env.PROD && remote) return [remote, local]
+  // Serve videos from GitHub Pages first (free bandwidth); Supabase Storage is
+  // only a fallback. Streaming them from Supabase blew through the free plan's
+  // cached-egress quota.
   return remote ? [local, remote] : [local]
 }
 
